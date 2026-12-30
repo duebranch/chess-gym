@@ -33,8 +33,8 @@ else if(cur&&l.startsWith('info')&&l.includes(' pv ')&&!/bound/.test(l)){const g
 cur.L[i]={uci:l.split(' pv ')[1].split(' ')[0],pv:l.split(' pv ')[1].split(' ').slice(0,6),mate:m?+m:0,cp:m?(m>0?10000-10*m:-10000-10*m):+c,d:+g(/ depth (\d+)/)}}
 else if(cur&&l.startsWith('bestmove')){const c=cur;cur=null;c.ok(c.L.filter(Boolean));pump()}};
 eng.postMessage('uci')}
-function pump(){if(!ready||cur||!qe.length)return;cur=qe.shift();cur.L=[];eng.postMessage('setoption name MultiPV value '+cur.n);eng.postMessage('position fen '+cur.fen);eng.postMessage('go movetime '+cur.ms)}
-const think=(fen,n,ms)=>new Promise(ok=>{qe.push({fen,n,ms,ok});pump()});
+function pump(){if(!ready||cur||!qe.length)return;cur=qe.shift();cur.L=[];eng.postMessage('setoption name MultiPV value '+cur.n);eng.postMessage('position fen '+cur.fen);eng.postMessage('go '+(cur.d?'depth '+cur.d+' ':'')+'movetime '+cur.ms)}
+const think=(fen,n,ms,d)=>new Promise(ok=>{qe.push({fen,n,ms,d,ok});pump()});
 const win=x=>x.mate?(x.mate>0?100:0):50+50*(2/(1+Math.exp(-.00368208*x.cp))-1);
 
 const mk=f=>f?new Chess(f):new Chess();
@@ -124,10 +124,10 @@ const tol=E.tol,c=B.filter(x=>wb-win(x)<=tol),w=c.map(x=>{let k=Math.exp(-(wb-wi
 return{uci:roll(c,w).uci}}
 const roll=(c,w)=>{let s=w.reduce((a,b)=>a+b,0)*RND();for(let i=0;i<c.length;i++)if((s-=w[i])<=0)return c[i];return c[0]};
 
-// Prima di dire che una mossa è sbagliata la si riguarda più a fondo: la prima occhiata del motore è corta e ogni tanto si sbaglia.
+// Prima di dire che una mossa è sbagliata la si riguarda fino a profondità 13 (al massimo 3 secondi a volta): la prima occhiata è corta e, su un dispositivo lento, ogni tanto si sbaglia.
 async function giudica(L,uci,B,pre,mv){const cl=(L,B)=>{const h=H.pop(),r=classify(L,uci,B,pre,G,mv);H.push(h);return r},r=cl(L,B),id=gid,f=G.fen();
 if(!BAD(r.cls)||r.loss>=35||res(G)||L[0].mate||B[0].mate)return r;status('Ricontrollo…');
-const[a]=await think(pre,1,800);if(id!=gid)return r;const[b]=await think(f,1,800);if(id!=gid||!a||!b)return r;
+const[a]=await think(pre,1,3000,13);if(id!=gid)return r;const[b]=await think(f,1,3000,12);if(id!=gid||!a||!b)return r;
 return cl([a,...L.filter(x=>x.uci!=a.uci&&x.uci!=uci)],[b,...B.filter(x=>x.uci!=b.uci)])}
 async function mine(uci){if(EX)return exMove(uci);const id=gid;if(busy||over)return;busy=true;wipe();help=0;const pre=G.fen(),mv=G.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});
 if(!mv){busy=false;return draw()}uci=mv.from+mv.to+(mv.promotion||'');const h={uci,san:mv.san,fen:G.fen(),me:1};H.push(h);view=H.length;draw(!drag);list();snd(G.in_check()?'x':mv.captured?'c':'m');status('Sto pensando…');

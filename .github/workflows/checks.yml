@@ -1,9 +1,9 @@
-name: controlli
+name: checks
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  prova:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

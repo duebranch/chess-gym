@@ -1,5 +1,5 @@
-// Fa funzionare l'app anche senza internet. Cambiare VERSIONE a ogni pubblicazione.
-const VERSIONE='palestra-4',FILE=['./','index.html','manifest.webmanifest','css/font.css','css/stile.css','js/livello.js','js/problemi.js','js/stallo.js','js/app.js','vendor/chess.js','vendor/stockfish.js','font/barlow-500.woff2','font/barlow-600.woff2','font/barlow-700.woff2','font/barlow-condensed-800.woff2','font/barlow-condensed-800-corsivo.woff2','icone/icona.svg','icone/icona-192.png','icone/icona-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(VERSIONE).then(c=>c.addAll(FILE.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('palestra-')&&x!=VERSIONE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!='GET'||new URL(e.request.url).origin!=location.origin)return;e.respondWith(caches.open(VERSIONE).then(c=>c.match(e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)))});
+// Makes the app work offline. Change VERSION at every release.
+const VERSION='chess-gym-1',FILES=['./','index.html','manifest.webmanifest','css/fonts.css','css/style.css','js/level.js','js/puzzles.js','js/stalemate.js','js/app.js','vendor/chess.js','vendor/stockfish.js','fonts/barlow-500.woff2','fonts/barlow-600.woff2','fonts/barlow-700.woff2','fonts/barlow-condensed-800.woff2','fonts/barlow-condensed-800-italic.woff2','icons/icon.svg','icons/icon-192.png','icons/icon-512.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('chess-gym-')&&x!=VERSION).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!='GET'||new URL(e.request.url).origin!=location.origin)return;e.respondWith(caches.open(VERSION).then(c=>c.match(e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)))});

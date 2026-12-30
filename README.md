@@ -6,7 +6,7 @@
 
 **I tuoi errori diventano i tuoi esercizi.**
 
-[**Gioca adesso**](https://ste2027.github.io/palestra-scacchi/) · [Video](https://ste2027.github.io/palestra-scacchi/docs/demo.mp4) · [Idee](docs/IDEE.md) · [English](#in-english)
+[**Gioca adesso**](https://duebranch.github.io/palestra-scacchi/) · [Video](https://duebranch.github.io/palestra-scacchi/docs/demo.mp4) · [Idee](docs/IDEE.md) · [English](#in-english)
 
 <img src="docs/demo.gif" width="760" alt="Dimostrazione: si rifà un errore, si risponde a Stallo o matto, si dà matto a Ombra e si guardano i progressi">
 
@@ -39,7 +39,7 @@ Ogni tua mossa riceve un giudizio e una spiegazione. Se sbagli puoi annullare, c
 
 ## Installarla come app
 
-Apri [la pagina](https://ste2027.github.io/palestra-scacchi/), poi:
+Apri [la pagina](https://duebranch.github.io/palestra-scacchi/), poi:
 
 - **Android (Chrome):** menu ⋮, poi "Installa app" o "Aggiungi a schermata Home".
 - **iPhone (Safari):** Condividi, poi "Aggiungi alla schermata Home".
@@ -60,7 +60,7 @@ Partite, errori e livello restano nel tuo browser. Non c'è un server che li rac
 HTML, CSS e JavaScript, senza passaggi di compilazione. Serve solo un piccolo server locale:
 
 ```sh
-git clone https://github.com/Ste2027/palestra-scacchi.git
+git clone https://github.com/duebranch/palestra-scacchi.git
 cd palestra-scacchi
 npx serve .
 ```
@@ -79,7 +79,7 @@ node strumenti/torneo.cjs 40 8 120 L800-L600   # misura la forza di Ombra
 | `vendor/` | Stockfish e chess.js |
 | `strumenti/` | generatore di posizioni e torneo di misura |
 
-Hai trovato un errore o hai un'idea? [Apri una segnalazione](https://github.com/Ste2027/palestra-scacchi/issues).
+Hai trovato un errore o hai un'idea? [Apri una segnalazione](https://github.com/duebranch/palestra-scacchi/issues).
 
 ## In English
 

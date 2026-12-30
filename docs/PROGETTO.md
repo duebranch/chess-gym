@@ -47,7 +47,17 @@ Resta una pagina semplice, senza compilazione: chiunque può leggere il codice e
 - La forza di Ombra a ogni livello viene da un torneo, non da una stima a occhio: 200 punti in più dovrebbero voler dire circa il 76% dei punti.
 - Il livello va da 100 a 1400. 600 corrisponde a Stockfish "Skill Level 0" con le stesse regole di prova.
 
-<!--VERIFICA-->
+**La verifica**, con 200 partite nuove (obiettivo: 76% dei punti al più forte):
+
+| Sfida | Vinte | Pari | Perse | Punti |
+|---|---|---|---|---|
+| 400 contro 200 | 26 | 9 | 5 | 76% |
+| 600 contro 400 | 24 | 12 | 4 | 75% |
+| 800 contro 600 | 22 | 12 | 6 | 70% |
+| 1000 contro 800 | 23 | 12 | 5 | 73% |
+| 1200 contro 1000 | 27 | 8 | 5 | 78% |
+
+Con 40 partite per sfida resta un margine di circa 10 punti percentuali.
 
 **Limiti.**
 - È una scala nostra. Non è un Elo ufficiale e non corrisponde ai punti di Lichess, Chess.com o FIDE.

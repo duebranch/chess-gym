@@ -1,0 +1,24 @@
+// Crea le posizioni di "Stallo o matto?" e le scrive in js/stallo.js. Uso: node strumenti/genera-stallo.cjs
+const fs=require('fs'),path=require('path'),{Chess}=require('../vendor/chess.js');
+let seme=20261230;const R=()=>{seme=(seme+0x6D2B79F5)|0;let t=Math.imul(seme^seme>>>15,1|seme);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},r=n=>Math.floor(R()*n);
+const ATT=['q','q','r','rr','qr','qp','qb','qn','rb','rn','bb','rp','p','pp'],DIF=['','','','p','p','pp','n','b','np'];
+const casa=(x,y)=>'abcdefgh'[x]+(y+1),scambia=f=>{const a=f.split(' ');a[1]=a[1]=='w'?'b':'w';return a.join(' ')};
+function prova(){const g=new Chess();g.clear();const chi=R()<.5?'w':'b',lui=chi=='w'?'b':'w',usate=new Set();
+ const lato=R()<.75,kx=lato&&R()<.6?(R()<.5?0:7):r(8),ky=lato&&(kx>0&&kx<7||R()<.4)?(R()<.5?0:7):r(8);
+ const metti=(t,c,x,y)=>{const s=casa(x,y);if(usate.has(s)||(t=='p'&&(y==0||y==7)))return false;usate.add(s);return g.put({type:t,color:c},s)};
+ metti('k',chi,kx,ky);let ax,ay;do{ax=r(8);ay=r(8)}while(Math.max(Math.abs(ax-kx),Math.abs(ay-ky))<2);metti('k',lui,ax,ay);
+ for(const t of ATT[r(ATT.length)])if(!metti(t,lui,r(8),r(8)))return;
+ for(const t of DIF[r(DIF.length)])if(!metti(t,chi,r(8),r(8)))return;
+ let f=g.fen().split(' ');f[1]=chi;f=f.join(' ');if(new Chess(scambia(f)).in_check())return;
+ const p=new Chess(f);if(p.insufficient_material())return;const m=p.moves({verbose:true});
+ if(!m.length)return{f,a:p.in_check()?'matto':'stallo'};
+ if(m.length<=2&&(p.in_check()||R()<.3))return{f,a:'muove'};}
+const N=24,o={stallo:[],matto:[],muove:[]},visti=new Set();let giri=0;
+while(Object.values(o).some(l=>l.length<N)&&giri++<4e6){const x=prova();if(!x||o[x.a].length>=N)continue;
+ // non più di metà senza altri pezzi di chi muove: così non basta guardare solo il re
+ const board=x.f.split(' ')[0],n=board.replace(/[\d/]/g,'').length,firma=board.replace(/[\d/]/g,'').split('').sort().join('')+x.a;
+ if([...visti].filter(v=>v==firma).length||o[x.a].filter(y=>y.n==n).length>=9)continue;visti.add(firma);o[x.a].push({...x,n})}
+for(const l of Object.values(o))l.sort((a,b)=>a.n-b.n);
+const L=[];for(let i=0;i<N;i++){const t=['stallo','matto','muove'];while(t.length)L.push(o[t.splice(r(t.length),1)[0]][i])}
+if(L.some(x=>!x))throw Error('posizioni insufficienti '+JSON.stringify(Object.fromEntries(Object.entries(o).map(([k,v])=>[k,v.length]))));
+fs.writeFileSync(path.join(__dirname,'../js/stallo.js'),'// Creato da strumenti/genera-stallo.cjs\nPZ.stallo='+JSON.stringify(L.map(({f,a})=>({f,a}))).replace(/},/g,'},\n')+';\n');console.log(L.length,'posizioni,',giri,'tentativi');
